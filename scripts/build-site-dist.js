@@ -176,6 +176,7 @@ const hasTestVariant = (packagePath, variant) => {
 const buildDefaultIndex = () => {
 	const packageEntries = getPackageEntries();
 	const moduleLinks = packageEntries
+		.filter(moduleName => hasTestVariant(Path.join(PACKAGES_DIR, moduleName), 'site'))
 		.map((moduleName) => {
 			const packagePath = Path.join(PACKAGES_DIR, moduleName);
 			const hasJquery = hasTestVariant(packagePath, 'jquery');
@@ -234,7 +235,12 @@ const copyPackageDirectory = (packageName) => {
 
 		const targetDir = Path.join(destinationPath, includedDir);
 		Fs.mkdirSync(Path.dirname(targetDir), { recursive: true });
-		Fs.cpSync(sourceDir, targetDir, { recursive: true, force: true });
+		Fs.cpSync(sourceDir, targetDir, {
+			recursive: true,
+			force: true,
+			// Jest specs import source files that are outside the public demo.
+			filter: source => source !== Path.join(packagePath, 'tests', 'unit'),
+		});
 	}
 };
 

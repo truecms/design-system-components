@@ -205,17 +205,16 @@ const audsJson = Path.normalize( `${ process.cwd() }/auds.json` );
 
     App.use( Express.static( './' ) );
 
-    const scenarios = [
-        {
-            component: 'site',
-            url: `${ TestURL }/tests/site`
-        }
-    ];
+    const scenarios = [];
 
     if( Fs.existsSync( audsJson ) ) {
         const packages = Object.keys( require( audsJson ) );
 
         packages.forEach( key => {
+            // The unified distribution has no standalone component demo.
+            if( key === '@truecms/design-system' ) {
+                return;
+            }
             const component = trimScope( key );
             scenarios.push({
                 component,
@@ -229,6 +228,14 @@ const audsJson = Path.normalize( `${ process.cwd() }/auds.json` );
         : scenarios;
 
     try {
+        if( !filteredScenarios.length ) {
+            throw new Error( 'No accessibility fixtures selected' );
+        }
+        for( const { component } of filteredScenarios ) {
+            if( !Fs.existsSync( Path.join( 'packages', component, 'tests/site/index.html' ) ) ) {
+                throw new Error( `Missing accessibility fixture for ${ component }` );
+            }
+        }
         await RunPa11y( filteredScenarios );
     }
     catch( error ) {

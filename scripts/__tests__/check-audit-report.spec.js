@@ -38,6 +38,14 @@ describe('countVulnerabilities', () => {
     expect(countVulnerabilities(report)).toBe(15);
   });
 
+  test.each([{}, [], { high: 0 }, null])('rejects incomplete counts %j', counts => {
+    expect(() => countVulnerabilities({ metadata: { vulnerabilities: counts } })).toThrow();
+  });
+
+  test.each([-1, 0.5, '0', null, false])('rejects invalid severity count %j', high => {
+    expect(() => countVulnerabilities(makeReport({ high }))).toThrow();
+  });
+
   test('throws when .metadata.vulnerabilities is missing — fail-closed', () => {
     const report = { actions: [], advisories: {}, muted: [], metadata: {} };
     expect(() => countVulnerabilities(report)).toThrow('Unexpected pnpm audit JSON format');

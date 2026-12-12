@@ -1,6 +1,6 @@
 {
   "name": "@truecms/side-nav",
-  "version": "7.0.2",
+  "version": "7.0.3",
   "description": "A vertical list of links for site navigation typically placed next to the body content.",
   "keywords": [
     "auds",
@@ -35,23 +35,23 @@
     "@truecms/link-list": "workspace:*"
   },
   "peerDependencies": {
-    "@truecms/accordion": "^9.0.1",
-    "@truecms/animate": "^3.0.0",
-    "@truecms/core": "^6.0.1",
-    "@truecms/link-list": "^5.0.2"
+    "@truecms/accordion": "^9.0.2",
+    "@truecms/animate": "^3.0.1",
+    "@truecms/core": "^6.0.2",
+    "@truecms/link-list": "^5.0.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.5",
-    "@babel/preset-env": "^7.28.5",
-    "@babel/preset-react": "^7.28.5",
-    "babel-loader": "^10.0.0",
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "@babel/preset-react": "^7.29.7",
+    "babel-loader": "^10.1.1",
     "browser-sync": "^3.0.4",
     "npm-run-all": "^4.1.5",
     "onchange": "^7.1.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-router-dom": "^7.14.2",
-    "webpack": "^5.104.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "webpack": "^5.112.2",
     "webpack-cli": "^6.0.1"
   },
   "files": [

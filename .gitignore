@@ -36,3 +36,5 @@ Thumbs.db
 
 # Generated at test time by generate:bundle-report (baseline stays committed)
 reports/bundles-unified.json
+
+.logs/

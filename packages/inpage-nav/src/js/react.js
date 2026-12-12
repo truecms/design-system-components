@@ -48,7 +48,7 @@ AUinpageNavLinksItem.propTypes = {
  * @param  {string}  ariaLabel        - The aria-label attribute, optional
  * @param  {object}  attributeOptions - Any other attribute options
  */
-export const AUinpageNavLinks = ({ dark, title, sections, ariaLabel, className = '', ...attributeOptions }) => (
+export const AUinpageNavLinks = ({ dark, title, sections, ariaLabel = 'in page navigation', className = '', ...attributeOptions }) => (
 	<nav className={ `au-inpage-nav-links ${ className }${ dark ? ' au-inpage-nav-links--dark' : '' }` } aria-label={ ariaLabel } { ...attributeOptions }>
 		<h2 className="au-inpage-nav-links__heading au-display-sm">{ title }</h2>
 
@@ -60,6 +60,7 @@ export const AUinpageNavLinks = ({ dark, title, sections, ariaLabel, className =
 
 AUinpageNavLinks.propTypes = {
 	dark: PropTypes.bool,
+	ariaLabel: PropTypes.string,
 	title: PropTypes.string.isRequired,
 	sections: PropTypes.arrayOf(
 		PropTypes.shape({
@@ -73,7 +74,6 @@ AUinpageNavLinks.propTypes = {
 
 AUinpageNavLinks.defaultProps = {
 	title: 'Contents',
-	ariaLabel: 'in page navigation',
 };
 
 

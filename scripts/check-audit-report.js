@@ -14,12 +14,13 @@ const SEVERITY_KEYS = ['info', 'low', 'moderate', 'high', 'critical'];
  * @returns {number} Total vulnerability count across all severities.
  */
 const countVulnerabilities = (report) => {
-  const vulns = report.metadata && report.metadata.vulnerabilities;
-  if (!vulns || typeof vulns !== 'object') {
+  const vulns = report && report.metadata && report.metadata.vulnerabilities;
+  if (!vulns || typeof vulns !== 'object' ||
+      SEVERITY_KEYS.some(key => !Number.isSafeInteger(vulns[key]) || vulns[key] < 0)) {
     throw new Error('Unexpected pnpm audit JSON format');
   }
 
-  return SEVERITY_KEYS.reduce((sum, key) => sum + (Number(vulns[key]) || 0), 0);
+  return SEVERITY_KEYS.reduce((sum, key) => sum + vulns[key], 0);
 };
 
 const run = () => {

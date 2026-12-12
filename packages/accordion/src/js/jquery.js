@@ -35,18 +35,8 @@ $.fn.AUaccordion = function( callbacks ) {
 		 */
 		setA11y: function() {
 			$elements.each( function( i, accordion ) { //render multiple elements
-				var $accordion = $( accordion );
-				var _isOpen = accordionObject.isOpen();
-				var $controls = $accordion.children('.js-au-accordion');
-
-				if( _isOpen ) {
-					$controls
-						.attr( 'aria-expanded', 'true' )
-				}
-				else {
-					$controls
-						.attr( 'aria-expanded', 'false' )
-				}
+				var $controls = $( accordion ).children('.js-au-accordion');
+				$controls.attr( 'aria-expanded', !$controls.hasClass('au-accordion--closed') );
 			});
 
 			return this;
